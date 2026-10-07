@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>J.A.R.V.I.S.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f8fb;--fg:#0b2a3a;--ac:#0a8fb8;--card:#fff;--bd:#bfe0ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050d14;--fg:#cdeefa;--ac:#2fd4ff;--card:#0a1a26;--bd:#14475c}}
+:root[data-theme="dark"]{--bg:#050d14;--fg:#cdeefa;--ac:#2fd4ff;--card:#0a1a26;--bd:#14475c}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center}
+header{text-align:center;padding:14px 10px 4px}
+h1{margin:0;font-size:18px;letter-spacing:.35em;color:var(--ac)}
+#orb{width:70px;height:70px;border-radius:50%;margin:10px auto 4px;border:2px solid var(--ac);box-shadow:0 0 18px var(--ac),inset 0 0 18px var(--ac);animation:p 3s ease-in-out infinite}
+#orb.busy{animation-duration:.7s}
+@keyframes p{50%{transform:scale(1.08);opacity:.7}}
+#st{font-size:12px;opacity:.7;height:16px}
+#log{flex:1;width:100%;max-width:640px;overflow-y:auto;padding:8px 14px;box-sizing:border-box}
+.m{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--bd);white-space:pre-wrap;line-height:1.45;font-size:15px}
+.u{margin-left:15%;border-color:var(--ac)}.a{margin-right:8%}
+#bar{display:flex;gap:6px;width:100%;max-width:640px;padding:8px 12px 12px;box-sizing:border-box}
+input{flex:1;min-width:0;padding:11px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:15px}
+button{padding:0 14px;border-radius:8px;border:1px solid var(--ac);background:transparent;color:var(--ac);font-size:15px;cursor:pointer}
+button.on{background:var(--ac);color:var(--bg)}
+</style></head><body>
+<header><h1>J.A.R.V.I.S.</h1><div id="orb"></div><div id="st">Online. At your service.</div></header>
+<div id="log"></div>
+<div id="bar"><button id="mic" title="Speak">🎤</button><input id="in" placeholder="Ask Jarvis anything…" autocomplete="off"><button id="go">Send</button><button id="vo" class="on" title="Voice replies">🔊</button></div>
+<script>
+const SYS="You are J.A.R.V.I.S., a concise, witty, loyal AI butler in the style of Tony Stark's assistant. Address the user as 'sir' or 'ma'am' sparingly. Keep replies short (1-4 sentences) unless asked for detail. You cannot control devices or see the user's files; if asked, say so honestly. The current date/time is given with each request.";
+const log=document.getElementById("log"),inp=document.getElementById("in"),st=document.getElementById("st"),orb=document.getElementById("orb");
+let hist=[],voice=true,sample=null;
+function add(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function say(t){if(!voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices().find(x=>/en-GB/.test(x.lang))||null;if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u)}
+async function send(text){
+  text=(text||inp.value).trim();if(!text)return;inp.value="";add(text,"u");
+  if(!sample)sample=await claude.use("sample");
+  if(!sample){add("Sample access isn't available in this view, sir. Open the page signed in to claude.ai.","a");return}
+  hist.push({role:"user",content:text});orb.classList.add("busy");st.textContent="Thinking…";
+  const el=add("…","a");
+  try{
+    const prompt=SYS+"\nNow: "+new Date().toLocaleString()+"\n\nConversation:\n"+hist.slice(-12).map(m=>(m.role==="user"?"User: ":"Jarvis: ")+m.content).join("\n")+"\nJarvis:";
+    const r=await sample(prompt,{cache:false,onText:({text})=>{el.textContent=text;log.scrollTop=log.scrollHeight}});
+    el.textContent=r.text;hist.push({role:"assistant",content:r.text});say(r.text);
+  }catch(e){el.textContent="Apologies, a fault occurred: "+(e.message||e.code||"unknown")}
+  orb.classList.remove("busy");st.textContent="Online.";
+}
+document.getElementById("go").onclick=()=>send();
+inp.onkeydown=e=>{if(e.key==="Enter")send()};
+document.getElementById("vo").onclick=e=>{voice=!voice;e.target.classList.toggle("on",voice);if(!voice)speechSynthesis.cancel()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic");
+if(!SR)mic.style.display="none";else{const r=new SR();r.lang="en-US";r.onresult=e=>send(e.results[0][0].transcript);r.onend=()=>{mic.classList.remove("on");st.textContent="Online."};r.onerror=()=>{};
+mic.onclick=()=>{try{r.start();mic.classList.add("on");st.textContent="Listening…"}catch(e){}}}
+add("Good day. Jarvis online. How may I assist?","a");
+</script></body></html>
