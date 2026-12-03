@@ -1,121 +1,212 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07110d">
 <title>TEAM FALCONS | FALCO.JOYANTO</title>
 <style>
-:root{--bg:#07110d;--panel:#101d17;--panel2:#14251d;--green:#00c878;--green2:#00a866;--muted:#9aada3;--line:rgba(0,200,120,.22);--white:#f4fff9}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,rgba(0,200,120,.13),transparent 30%),var(--bg);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;min-height:100vh}
-a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:13px;font-weight:900;letter-spacing:2px;font-size:clamp(17px,3vw,23px)}.brand img{width:47px;height:47px;object-fit:contain}
-.top-tag{font-size:11px;color:var(--green);letter-spacing:2px;border:1px solid var(--line);padding:9px 13px;border-radius:99px}
-.hero{padding:48px 0 28px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:12px 0 8px;letter-spacing:-1.5px}.hero p{color:var(--muted);margin:0;line-height:1.6}
-.layout{display:grid;grid-template-columns: minmax(250px,.85fr) minmax(0,1.4fr);gap:22px;margin:24px 0 50px}
-.card{background:linear-gradient(145deg,rgba(20,37,29,.98),rgba(12,25,19,.98));border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.22)}
-.player-card{padding:22px;position:relative}.player-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--green),transparent)}
-.photo{height:285px;border-radius:15px;background:linear-gradient(145deg,#183b2b,#0c1711);border:1px dashed rgba(0,200,120,.45);display:flex;align-items:center;justify-content:center;text-align:center;color:#b8d6c6;overflow:hidden;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;display:none}.photo .placeholder strong{display:block;color:var(--green);font-size:13px;letter-spacing:2px;margin-top:12px}.photo .placeholder span{font-size:11px;color:var(--muted)}
-.photo .monogram{font-size:68px;font-weight:900;color:rgba(0,200,120,.28)}
-.player-name{font-size:27px;font-weight:900;letter-spacing:.5px;margin:20px 0 5px}.role{display:inline-block;color:#06150d;background:var(--green);font-size:10px;font-weight:900;letter-spacing:1.5px;padding:7px 10px;border-radius:5px}
-.teamline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-top:16px}.teamline img{width:25px;height:25px;object-fit:contain}
-.details{padding:25px}.section-title{font-size:12px;color:var(--green);font-weight:900;letter-spacing:2px;margin:0 0 17px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.info{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.055);border-radius:12px;padding:14px;min-width:0}
-.label{font-size:9px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:7px}.value{font-size:14px;font-weight:750;overflow-wrap:anywhere}
-.divider{height:1px;background:var(--line);margin:24px 0}
-.timeline{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.qr-area{display:flex;align-items:center;gap:18px;background:rgba(0,200,120,.06);border:1px solid var(--line);padding:16px;border-radius:15px}
-#qrcode{background:#fff;padding:9px;border-radius:9px;width:116px;height:116px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+:root {
+  --bg:#07110d;
+  --green:#00c878;
+  --muted:#9aada3;
+  --line:rgba(0,200,120,.22);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 80% 0%,#103b28 0%,#07110d 45%);
+  color:#f4fff9;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+.wrap{width:min(1100px,92%);margin:auto}
+header{
+  height:85px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line)
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand img{width:55px;height:55px;object-fit:contain}
+.tag{color:var(--green);border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:11px}
+.hero{padding:45px 0 25px}
+.eyebrow{color:var(--green);letter-spacing:3px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(32px,6vw,55px);margin:12px 0}
+.hero p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:.85fr 1.4fr;gap:22px;margin:25px 0 50px}
+.card{
+ background:linear-gradient(145deg,#14251d,#0c1913);
+ border:1px solid var(--line);border-radius:22px;
+ overflow:hidden;box-shadow:0 20px 60px #0005
+}
+.player{padding:22px;position:relative}
+.player:before{content:"";display:block;height:4px;background:var(--green);position:absolute;top:0;left:0;right:0}
+.photo{height:380px;overflow:hidden;border-radius:15px;background:#10291c}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.name{font-size:27px;font-weight:900;margin:20px 0 10px}
+.role{display:inline-block;background:var(--green);color:#06150d;padding:8px 13px;border-radius:5px;font-size:11px;font-weight:900;letter-spacing:2px}
+.teamline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-top:17px}
+.teamline img{width:28px;height:28px;object-fit:contain}
+.details{padding:25px}
+.section{font-size:12px;color:var(--green);letter-spacing:2px;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.info{background:#0003;border:1px solid #ffffff0d;border-radius:12px;padding:14px;min-width:0}
+.label{font-size:9px;color:var(--muted);letter-spacing:1.3px;margin-bottom:8px;text-transform:uppercase}
+.value{font-size:14px;font-weight:bold;overflow-wrap:anywhere}
+.divider{height:1px;background:var(--line);margin:25px 0}
+.qrbox{display:flex;align-items:center;gap:18px;background:#00c8780d;border:1px solid var(--line);padding:16px;border-radius:15px}
+#qrcode{background:white;padding:8px;border-radius:8px;width:116px;height:116px;flex-shrink:0}
 #qrcode img,#qrcode canvas{max-width:100%;height:auto!important}
-.qr-copy h3{font-size:14px;margin:0 0 7px}.qr-copy p{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 10px}
-.btn{display:inline-flex;border:0;border-radius:7px;background:var(--green);color:#04140c;font-weight:900;font-size:10px;letter-spacing:1px;padding:10px 13px;cursor:pointer}
-footer{border-top:1px solid var(--line);padding:23px 0 35px;color:var(--muted);font-size:10px;letter-spacing:1px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.note{font-size:10px;color:#8da497;margin-top:14px;line-height:1.5}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.photo{height:320px}.hero{padding-top:35px}.details{padding:20px}}
-@media(max-width:420px){.info-grid,.timeline{grid-template-columns:1fr 1fr;gap:8px}.info{padding:11px}.value{font-size:12px}.qr-area{align-items:flex-start;gap:12px}#qrcode{width:100px;height:100px}}
+.qrtext h3{font-size:14px}
+.qrtext p{font-size:11px;line-height:1.5;color:var(--muted)}
+button{background:var(--green);border:0;padding:11px 15px;border-radius:6px;font-weight:bold;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ .photo{height:400px}
+ .details{padding:19px}
+}
+@media(max-width:420px){
+ .grid{gap:8px}
+ .info{padding:10px}
+ .value{font-size:12px}
+ .photo{height:350px}
+ .qrbox{gap:10px}
+ #qrcode{width:100px;height:100px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
-  <div class="brand"><img src="falcons-logo.png" alt="Team Falcons logo"><span>TEAM FALCONS</span></div>
-  <div class="top-tag">PLAYER PROFILE</div>
+  <div class="brand">
+    <img src="data:image/webp;base64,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" alt="Falcons Logo">
+    TEAM FALCONS
+  </div>
+  <div class="tag">PLAYER PROFILE</div>
 </header>
+
 <section class="hero">
-  <div class="eyebrow">Professional Esports Athlete</div>
+  <div class="eyebrow">PROFESSIONAL ESPORTS ATHLETE</div>
   <h1>PLAYER DIGITAL<br>IDENTITY</h1>
-  <p>Official-style digital player profile · Free Fire · Bangladesh</p>
+  <p>Free Fire · Bangladesh · International Esports</p>
 </section>
+
 <main class="layout">
-  <section class="card player-card">
-    <div class="photo" id="portrait">
-      <div class="placeholder"><div class="monogram">FJ</div><strong>PLAYER PORTRAIT</strong><span>Portrait image will appear here</span></div>
-      <img id="portraitImg" alt="FALCO.JOYANTO player portrait">
+
+<section class="card player">
+  <div class="photo">
+    <img src="data:image/webp;base64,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" alt="FALCONS LOGO">
+  </div>
+  <div class="tag">PLAYER PROFILE</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">PROFESSIONAL ESPORTS ATHLETE</div>
+  <h1>PLAYER DIGITAL<br>IDENTITY</h1>
+  <p>Free Fire · Bangladesh · International Esports</p>
+</section>
+
+<main class="layout">
+
+<section class="card player">
+  <div class="photo">
+    <img src="data:image/webp;base64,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" alt="Player Portrait">
+  </div>
+
+  <div class="name">FALCO.JOYANTO</div>
+  <span class="role">RUSHER</span>
+
+  <div class="teamline">
+    <img src="data:image/webp;base64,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" alt="Falcons Logo">
+    TEAM FALCONS · A DIVISION
+  </div>
+
+  <div class="divider"></div>
+  <h2 class="section">PLAYER INFORMATION</h2>
+
+  <div class="grid">
+    <div class="info"><div class="label">Full Name</div><div class="value">Joyanto Biswas</div></div>
+    <div class="info"><div class="label">Player Name</div><div class="value">FALCO.JOYANTO</div></div>
+    <div class="info"><div class="label">Player ID</div><div class="value">207789</div></div>
+    <div class="info"><div class="label">In-Game UID</div><div class="value">992913163</div></div>
+    <div class="info"><div class="label">Game Title</div><div class="value">Free Fire</div></div>
+    <div class="info"><div class="label">Player Role</div><div class="value">Rusher</div></div>
+    <div class="info"><div class="label">Nationality</div><div class="value">Bangladesh 🇧🇩</div></div>
+    <div class="info"><div class="label">Region</div><div class="value">Bangladesh</div></div>
+    <div class="info"><div class="label">Organization</div><div class="value">Team Falcons</div></div>
+    <div class="info"><div class="label">Team Division</div><div class="value">A Division</div></div>
+    <div class="info"><div class="label">Player Category</div><div class="value">Professional Esports Athlete</div></div>
+    <div class="info"><div class="label">Tournament Level</div><div class="value">International</div></div>
+  </div>
+
+  <div class="divider"></div>
+  <h2 class="section">ORGANIZATION & CONTRACT</h2>
+
+  <div class="grid">
+    <div class="info"><div class="label">Organization Joining Date</div><div class="value">15 March 2025</div></div>
+    <div class="info"><div class="label">Team Joining Date</div><div class="value">20 September 2026</div></div>
+    <div class="info"><div class="label">Contract Expiry</div><div class="value">2027</div></div>
+    <div class="info"><div class="label">Contract End Date</div><div class="value">18 February 2027</div></div>
+  </div>
+
+  <div class="divider"></div>
+  <h2 class="section">DIGITAL PLAYER QR</h2>
+
+  <div class="qrbox">
+    <div id="qrcode"></div>
+    <div class="qrtext">
+      <h3>SCAN PLAYER PROFILE</h3>
+      <p>Scan this QR code to visit the digital profile of FALCO.JOYANTO.</p>
+      <button onclick="downloadQR()">DOWNLOAD QR</button>
     </div>
-    <div class="player-name">FALCO.JOYANTO</div>
-    <span class="role">RUSHER</span>
-    <div class="teamline"><img src="falcons-logo.png" alt=""><span>TEAM FALCONS · A DIVISION</span></div>
-    <p class="note">Player portrait is a placeholder until your photo is added.</p>
-  </section>
-  <section class="card details">
-    <h2 class="section-title">PLAYER INFORMATION</h2>
-    <div class="info-grid">
-      <div class="info"><div class="label">Full Name</div><div class="value">Joyanto Biswas</div></div>
-      <div class="info"><div class="label">Player Name</div><div class="value">FALCO.JOYANTO</div></div>
-      <div class="info"><div class="label">Player ID</div><div class="value">207789</div></div>
-      <div class="info"><div class="label">In-Game UID</div><div class="value">992913163</div></div>
-      <div class="info"><div class="label">Game Title</div><div class="value">Free Fire</div></div>
-      <div class="info"><div class="label">Player Role</div><div class="value">Rusher</div></div>
-      <div class="info"><div class="label">Nationality</div><div class="value">Bangladesh 🇧🇩</div></div>
-      <div class="info"><div class="label">Region</div><div class="value">Bangladesh</div></div>
-      <div class="info"><div class="label">Organization</div><div class="value">Team Falcons</div></div>
-      <div class="info"><div class="label">Team Division</div><div class="value">A Division</div></div>
-      <div class="info"><div class="label">Player Category</div><div class="value">Professional Esports Athlete</div></div>
-      <div class="info"><div class="label">Tournament Level</div><div class="value">International</div></div>
-    </div>
-    <div class="divider"></div>
-    <h2 class="section-title">ORGANIZATION & CONTRACT</h2>
-    <div class="timeline">
-      <div class="info"><div class="label">Organization Joining Date</div><div class="value">15 March 2025</div></div>
-      <div class="info"><div class="label">Team Joining Date</div><div class="value">20 September 2026</div></div>
-      <div class="info"><div class="label">Contract Expiry</div><div class="value">2027</div></div>
-      <div class="info"><div class="label">Contract End Date</div><div class="value">18 February 2027</div></div>
-    </div>
-    <div class="divider"></div>
-    <h2 class="section-title">DIGITAL PROFILE QR</h2>
-    <div class="qr-area">
-      <div id="qrcode" aria-label="QR code for this player profile"></div>
-      <div class="qr-copy"><h3>SCAN PLAYER PROFILE</h3><p>After this page is published online, this QR code will point to its live web address.</p><button class="btn" id="downloadQR">DOWNLOAD QR</button></div>
-    </div>
-    <p class="note">Note: This is a personal profile website concept, not an official Team Falcons verification or endorsement. The QR code is generated from the current page URL; publish the site to a public HTTPS address before printing it on an ID card.</p>
-  </section>
+  </div>
+
+  <p style="font-size:10px;color:#9aada3;line-height:1.5">
+    Personal digital profile concept. This page does not independently verify official Team Falcons affiliation.
+  </p>
+</section>
+
 </main>
-<footer><span>TEAM FALCONS · PLAYER DIGITAL PROFILE</span><span>FALCO.JOYANTO · BANGLADESH</span></footer>
+
+<footer>
+  <span>TEAM FALCONS · PLAYER DIGITAL PROFILE</span>
+  <span>FALCO.JOYANTO · BANGLADESH</span>
+</footer>
 </div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-(function(){
- const target = document.getElementById('qrcode');
- const url = window.location.href;
- if (window.QRCode) {
-   new QRCode(target,{text:url,width:98,height:98,colorDark:"#07110d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
- } else {
-   target.innerHTML='<span style="color:#111;font-size:10px;text-align:center">QR library unavailable<br>Connect to internet</span>';
- }
- document.getElementById('downloadQR').addEventListener('click',function(){
-   const canvas=target.querySelector('canvas');
-   const img=target.querySelector('img');
-   const link=document.createElement('a');
-   if(canvas){link.href=canvas.toDataURL('image/png');}
-   else if(img){link.href=img.src;}
-   else{return;}
-   link.download='FALCO-JOYANTO-PLAYER-QR.png';link.click();
- });
-})();
+const qrTarget = document.getElementById("qrcode");
+
+if (window.QRCode) {
+  new QRCode(qrTarget, {
+    text: window.location.href,
+    width: 100,
+    height: 100,
+    colorDark: "#07110d",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+function downloadQR() {
+  const canvas = qrTarget.querySelector("canvas");
+  const img = qrTarget.querySelector("img");
+  const link = document.createElement("a");
+
+  if (canvas) {
+    link.href = canvas.toDataURL("image/png");
+  } else if (img) {
+    link.href = img.src;
+  } else {
+    alert("QR code is not ready. Please refresh.");
+    return;
+  }
+
+  link.download = "FALCO-JOYANTO-QR.png";
+  link.click();
+}
 </script>
+
 </body>
 </html>
