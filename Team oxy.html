@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEAM OXY | Official Player Profile</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #030914;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 24px 12px;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 460px;
+    background: linear-gradient(155deg,#102345,#07101f,#06152b);
+    border: 1px solid #168cff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 0 32px #087dff45;
+}
+
+.header {
+    text-align: center;
+    padding: 24px 16px;
+    background: linear-gradient(135deg,#061a38,#0756a5);
+}
+
+.logo {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: #55b5ff;
+}
+
+.header p {
+    margin-top: 9px;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.profile {
+    text-align: center;
+    padding: 24px 18px 20px;
+}
+
+.photo {
+    width: 190px;
+    height: 230px;
+    object-fit: contain;
+    border: 2px solid #168cff;
+    border-radius: 17px;
+    background: #071329;
+    box-shadow: 0 0 22px #168cff55;
+}
+
+.name {
+    margin-top: 15px;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: #62baff;
+    font-size: 13px;
+}
+
+.badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 8px 16px;
+    border: 1px solid #168cff;
+    border-radius: 30px;
+    background: #07376b;
+    color: #8dceff;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.details {
+    padding: 4px 22px 22px;
+}
+
+.detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 4px;
+    border-bottom: 1px solid #29415f;
+    font-size: 13px;
+}
+
+.detail span:first-child {
+    color: #9ab4d5;
+}
+
+.detail span:last-child {
+    font-weight: bold;
+    text-align: right;
+}
+
+.qr-section {
+    text-align: center;
+    padding: 22px 15px;
+    background: #0b1930;
+}
+
+.qr-section h2 {
+    margin-bottom: 14px;
+    color: #55b5ff;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+#qrcode {
+    display: inline-block;
+    min-width: 170px;
+    min-height: 170px;
+    padding: 10px;
+    border-radius: 10px;
+    background: white;
+}
+
+#qrcode img,
+#qrcode canvas {
+    display: block;
+    margin: auto;
+}
+
+.qr-section p {
+    margin-top: 12px;
+    color: #a8bedb;
+    font-size: 11px;
+}
+
+.footer {
+    text-align: center;
+    padding: 18px;
+    background: #050e1e;
+    color: #55b5ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <header class="header">
+        <img src="logo.png" class="logo" alt="TEAM OXY Logo">
+
+        <h1>TEAM OXY</h1>
+        <p>PLAY • COMPETE • WIN</p>
+    </header>
+
+    <section class="profile">
+
+        <img src="joyanto.png" class="photo"
+             alt="Joyanto TEAM OXY Jersey Photo">
+
+        <h2 class="name">JOYANTO</h2>
+
+        <p class="subtitle">
+            OFFICIAL ESPORTS PLAYER
+        </p>
+
+        <div class="badges">
+            <span class="badge">FOUNDER</span>
+            <span class="badge">CAPTAIN</span>
+        </div>
+
+    </section>
+
+    <section class="details">
+
+        <div class="detail">
+            <span>PLAYER ID</span>
+            <span>992913163</span>
+        </div>
+
+        <div class="detail">
+            <span>GAME</span>
+            <span>FREE FIRE</span>
+        </div>
+
+        <div class="detail">
+            <span>TEAM ROLE</span>
+            <span>RUSHER</span>
+        </div>
+
+        <div class="detail">
+            <span>POSITION</span>
+            <span>CAPTAIN</span>
+        </div>
+
+        <div class="detail">
+            <span>DESIGNATION</span>
+            <span>FOUNDER</span>
+        </div>
+
+        <div class="detail">
+            <span>NATIONALITY</span>
+            <span>BANGLADESH</span>
+        </div>
+
+        <div class="detail">
+            <span>ORGANIZATION</span>
+            <span>TEAM OXY</span>
+        </div>
+
+    </section>
+
+    <section class="qr-section">
+
+        <h2>OFFICIAL PLAYER QR</h2>
+
+        <div id="qrcode"></div>
+
+        <p>SCAN TO VIEW OFFICIAL PLAYER PROFILE</p>
+
+    </section>
+
+    <footer class="footer">
+        TEAM OXY • BANGLADESH
+        <br>
+        OFFICIAL ESPORTS ORGANIZATION
+    </footer>
+
+</main>
+
+<script>
+
+window.addEventListener("load", function () {
+
+    const target = document.getElementById("qrcode");
+
+    if (window.QRCode &&
+        location.protocol.startsWith("http")) {
+
+        new QRCode(target, {
+            text: location.href,
+            width: 150,
+            height: 150,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+    } else {
+
+        target.textContent =
+        "Publish on GitHub Pages to generate QR.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
